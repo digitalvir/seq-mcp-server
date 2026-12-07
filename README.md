@@ -277,6 +277,15 @@ To send the MCP server's diagnostics to Seq, explicitly configure Serilog:
 }
 ```
 
+Stdout carries the MCP protocol, so a Console sink has to send everything to stderr. The server refuses to start otherwise:
+
+```json
+{
+  "Name": "Console",
+  "Args": { "standardErrorFromLevel": "Verbose" }
+}
+```
+
 ## License
 
 MIT License - see [LICENSE](LICENSE) file for details.

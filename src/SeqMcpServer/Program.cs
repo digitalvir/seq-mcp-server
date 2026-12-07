@@ -141,6 +141,8 @@ if (string.IsNullOrEmpty(seqApiKey))
 
 if (builder.Configuration.GetSection("Serilog").Exists())
 {
+    SerilogStdoutCheck.ThrowIfConsoleCanWriteToStdout(builder.Configuration);
+
     Log.Logger = new LoggerConfiguration()
         .ReadFrom.Configuration(
             builder.Configuration,
